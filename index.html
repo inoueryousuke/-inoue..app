@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ログイン（学習用）</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <h1>🔐 ログイン（学習用）</h1>
+      <p class="sub">新規登録 → ログイン → 成功画面までの体験用デモ</p>
+    </header>
+
+    <section class="grid">
+      <!-- ログイン -->
+      <section id="login-section" class="panel">
+        <h2>ログイン</h2>
+        <form id="login-form" class="form" novalidate>
+          <label class="field">
+            <span>ユーザー名</span>
+            <input id="login-username" type="text" autocomplete="username" required />
+            <small class="hint" id="login-username-hint"></small>
+          </label>
+
+          <label class="field">
+            <span>パスワード</span>
+            <div class="pwd">
+              <input id="login-password" type="password" autocomplete="current-password" required />
+              <button type="button" class="icon-btn" id="login-toggle" aria-label="パスワード表示切替">👁️</button>
+            </div>
+            <small class="hint" id="login-password-hint"></small>
+          </label>
+
+          <div class="actions">
+            <button type="submit" id="login-submit" class="primary">ログイン</button>
+            <span id="login-msg" class="msg" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- 新規登録 -->
+      <section id="signup-section" class="panel">
+        <h2>新規登録</h2>
+        <form id="signup-form" class="form" novalidate>
+          <label class="field">
+            <span>ユーザー名</span>
+            <input id="signup-username" type="text" autocomplete="username" required />
+            <small class="hint" id="signup-username-hint"></small>
+          </label>
+
+          <label class="field">
+            <span>パスワード</span>
+            <div class="pwd">
+              <input id="signup-password" type="password" autocomplete="new-password" required />
+              <button type="button" class="icon-btn" id="signup-toggle" aria-label="パスワード表示切替">👁️</button>
+            </div>
+            <div class="meter" aria-hidden="true"><div id="strength"></div></div>
+            <small class="hint" id="signup-password-hint">8文字以上推奨／英数混在だと強くなります</small>
+          </label>
+
+          <div class="actions">
+            <button type="submit" id="signup-submit" class="primary">登録</button>
+            <span id="signup-msg" class="msg" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <!-- 成功画面 -->
+    <section id="success-section" class="success hidden" role="status" aria-live="polite">
+      <div class="bigcheck">✅</div>
+      <h2>できました！</h2>
+      <p id="success-user" class="welcome"></p>
+      <div class="next-actions">
+        <button id="logout" class="secondary">ログアウト</button>
+        <a href="#" class="link" id="back-to-forms">別ユーザーでログイン/登録へ戻る</a>
+      </div>
+    </section>
+
+    <footer class="footer">※学習用デモ。本番は Firebase / Supabase などの認証基盤を使いましょう。</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
